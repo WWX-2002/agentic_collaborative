@@ -120,20 +120,12 @@ data/vil3dref/
 
 # 4. Data Processing
 
-Download the [preprocessed Object Lookup Table](https://github.com/user-attachments/files/18056532/seeground_object_lookup_table.zip) and extract it under `data/`.
 
-```text
-data/seeground_object_lookup_table/
-├── scanrefer/
-│   ├── gt/
-│   └── pred/
-└── nr3d/
-    └── gt/
-```
+We follow the data preprocessing pipeline of [SeeGround](https://github.com/iris0329/SeeGround) to construct object lookup tables.
 
-ScanRefer and 3D-LLM use Mask3D predictions. Nr3D and ScanQA use ScanNet instances. ScanQA can also read instance labels directly from Vil3DRef. For scenes outside the downloaded tables, supply matching per-scene object tables and aligned point clouds with `--pred_bbox_dir` and `--pcd_dir`.
+Alternatively, you can directly download the [preprocessed Object Lookup Table](https://github.com/user-attachments/files/18056532/seeground_object_lookup_table.zip) and extract it under `data/`.
 
-For real-frame matching, provide an aligned camera manifest directory with `--real_view_manifest_dir`, or configure ScanNet RGB frames, intrinsics and poses. With only point clouds, the runner uses rendered views and reports this at startup.
+
 
 # 5. Inference
 
