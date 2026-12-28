@@ -1,11 +1,36 @@
 <h1 align="center">Agentic Collaborative Cognition for Zero-Shot 3D Understanding</h1>
 
-# 0. Framework Overview
+<p align="center">
+    <a href="https://arxiv.org/abs/2606.24649">
+        <img src="https://img.shields.io/badge/Paper-PDF-red?style=flat&logo=arXiv&logoColor=red" alt="Paper PDF">
+    </a>
+    <a href="https://zhangbo135.github.io/agentic-collaborative-cognition/">
+        <img src="https://img.shields.io/badge/Project-Page-blue?style=flat&logo=Google%20chrome&logoColor=blue" alt="Project Page">
+    </a>
+</p>
 
-| ![Planning and perception agents share a cognitive map and refine their observations.](./figs/main.png) |
-|:---|
-| **Overview of our framework** |
-| Given a 3D scene and a query, the planning and perception agents work together to understand the scene without task-specific training. They share a cognitive map consisting of an object information table and a bird’s-eye view (BEV) annotated with instance IDs. The planning agent filters candidate objects, selects viewpoints and matches them to real frames or renders new views. The perception agent records object attributes in the map and checks the observations against the query. It then provides feedback to refine the candidates and plan another round, or returns the answer. |
+# Table of Contents
+
+- [0. Framework Overview](#0-framework-overview)
+- [1. Environment Setup](#1-environment-setup)
+- [2. API Access Setup](#2-api-access-setup)
+- [3. Download Datasets](#3-download-datasets)
+  - [3.1. ScanRefer](#31-scanrefer)
+  - [3.2. Nr3D](#32-nr3d)
+  - [3.3. ScanQA](#33-scanqa)
+  - [3.4. 3D-LLM Held-in Dataset](#34-3d-llm-held-in-dataset)
+  - [3.5. Vil3dref Preprocessed Data](#35-vil3dref-preprocessed-data)
+- [4. Data Processing](#4-data-processing)
+- [5. Inference](#5-inference)
+- [6. License](#6-license)
+- [7. Citation](#7-citation)
+- [8. Acknowledgments](#8-acknowledgments)
+
+# 0. Framework Overview
+| ![framework](./figs/main.png) |
+|:-|
+| Overview of our method: framework. 
+| Given a 3D scene and query, our method achieves zero-shot 3D understanding through collaboration of planning and perception agents. We first construct a holistic cognitive map that contains an information table and a BEV annotated with instance identifiers. Planning Agent conducts candidate filtering to retrieve query-relevant objects, plans viewpoints and maps them to obtain comprehensive views. Perception Agent then perceives the scene from these views, and updates this map with documented object attributes. It matches current observations with query, and provides feedback to refine candidates or generates answer.
 
 
 # 1. Environment Setup
@@ -24,19 +49,12 @@ python -m pip install -r requirements.txt
 
 # 2. API Access Setup
 
-Obtain an API key from your multimodal model provider.
+Obtain an API key from one of the following MLLM providers:
 
-- **OpenAI (GPT-4o)** — [OpenAI API](https://platform.openai.com/api-keys)
-- **Qwen (Qwen-VL series)** — [Alibaba Cloud Model Studio](https://www.alibabacloud.com/help/en/model-studio/get-api-key)
+- **OpenAI (GPT-4o):** [OpenAI API](https://platform.openai.com/api-keys)
+- **Qwen (Qwen-VL series):** [Alibaba Cloud Model Studio](https://www.alibabacloud.com/help/en/model-studio/get-api-key)
 
-Set the following environment variables before running inference. Both agents require an OpenAI-compatible endpoint that accepts images.
-
-| Agent | API key | Base URL | Model name |
-| --- | --- | --- | --- |
-| Planning | `OPENAI_API_KEY` | `OPENAI_BASE_URL` | `SEE_GROUND_MODEL` |
-| Perception | `PERCEPTION_OPENAI_API_KEY` | `PERCEPTION_OPENAI_BASE_URL` | `PERCEPTION_MODEL` |
-
-For a shared endpoint, set both model names and leave the two `PERCEPTION_OPENAI_*` variables unset. The default models are `Qwen2.5-VL-72B-Instruct` for planning and `gpt-4o-2024-08-06` for perception.
+Modify the corresponding code to configure the API key, base URL, and model name according to your selected provider before running inference.
 
 # 3. Download Datasets
 
@@ -158,7 +176,7 @@ If you find this work helpful, please consider starring the repository and citin
 }
 ```
 
-# 9. Acknowledgments
+# 8. Acknowledgments
 
 We would like to thank the following repositories for their contributions.
 
