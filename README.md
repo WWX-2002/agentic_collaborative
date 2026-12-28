@@ -2,9 +2,26 @@
   <h1 align="center">Agentic Collaborative Cognition for Zero-Shot 3D Understanding</h1>
 </p>
 
+# Table of Contents
+- [0. Framework Overview](#0-framework-overview)
+- [1. Environment Setup](#1-environment-setup)
+- [2. API Access Setup](#2-api-access-setup)
+- [3. Download Datasets](#3-download-datasets)
+  - [3.1. ScanRefer](#31-scanrefer)
+  - [3.2. Nr3D](#32-nr3d)
+  - [3.3. ScanQA](#33-scanqa)
+  - [3.4. 3D-LLM Held-in Dataset](#34-3d-llm-held-in-dataset)
+  - [3.5. Vil3dref Preprocessed Data](#35-vil3dref-preprocessed-data)
+- [4. Data Processing](#4-data-processing)
+- [5. Inference](#5-inference)
+- [6. License](#6-license)
+- [7. Citation](#7-citation)
+- [8. Acknowledgments](#8-acknowledgments)
+
+
 
 # 0. Framework Overview
-| ![framework](./figs/arch_1.png) |
+| ![framework](./figs/main.png) |
 |:-|
 | Overview of our method: framework. 
 | Given a 3D scene and query, our method achieves zero-shot 3D understanding through collaboration of planning and perception agents. We first construct a holistic cognitive map that contains an information table and a BEV annotated with instance identifiers. Planning Agent conducts candidate filtering to retrieve query-relevant objects, plans viewpoints and maps them to obtain comprehensive views. Perception Agent then perceives the scene from these views, and updates this map with documented object attributes. It matches current observations with query, and provides feedback to refine candidates or generates answer.
@@ -126,7 +143,7 @@ If you find this work and code repository helpful, please consider starring it a
 }
 ```
 
-# 9. Acknowledgments
+# 8. Acknowledgments
 
 We would like to thank the following repositories for their contributions:
 - [SeeGround](https://github.com/iris0329/SeeGround)
