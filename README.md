@@ -2,6 +2,15 @@
   <h1 align="center">Agentic Collaborative Cognition for Zero-Shot 3D Understanding</h1>
 </p>
 
+<p align="center">
+    <a href="https://arxiv.org/abs/2606.24649">
+        <img src="https://img.shields.io/badge/Paper-PDF-red?style=flat&logo=arXiv&logoColor=red" alt="Paper PDF">
+    </a>
+    <a href="https://zhangbo135.github.io/agentic-collaborative-cognition/">
+        <img src="https://img.shields.io/badge/Project-Page-blue?style=flat&logo=Google%20chrome&logoColor=blue" alt="Project Page">
+    </a>
+</p>
+
 # Table of Contents
 - [0. Framework Overview](#0-framework-overview)
 - [1. Environment Setup](#1-environment-setup)
