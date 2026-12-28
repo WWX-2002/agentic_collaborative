@@ -11,6 +11,15 @@
     </a>
 </p>
 
+
+
+| ![teaser](./figs/teaser.png) |
+|:-|
+| Zero-shot 3D understanding aims to interpret object attributes, spatial layouts, and inter-object relationships without task-specific training, enabling applications in robotics and augmented reality. Existing methods typically rely on finite video keyframes and implicit spatial perception, limiting comprehensive observation and consistent scene understanding. |
+| To overcome these limitations, we introduce **Agentic Collaborative Cognition**, a collaborative multi-agent framework that reformulates zero-shot 3D understanding as an iterative planning-perception process. We construct a holistic cognitive map to explicitly integrate spatial information and object-level semantic attributes, enabling consistent scene cognition across viewpoints. |
+| We propose two specialized agents: the Planning Agent, which retrieves query-relevant candidates, actively plans viewpoints, and supplements missing critical perspectives, and the Perception Agent, which documents object attributes, updates the cognitive map, and provides feedback to refine candidates and guide subsequent viewpoint planning. Through closed-loop collaboration, the two agents progressively refine their understanding of the 3D scene. |
+| Extensive experiments across six benchmarks demonstrate that our method surpasses previous state-of-the-art zero-shot methods and most fully supervised approaches, achieving improvements of 11.1 percentage points in Acc@0.5 on ScanRefer, 14.6 BLEU-1 points on 3D-assisted dialog, and 2.1 EM points on SQA3D. |
+
 # Table of Contents
 - [0. Framework Overview](#0-framework-overview)
 - [1. Environment Setup](#1-environment-setup)
