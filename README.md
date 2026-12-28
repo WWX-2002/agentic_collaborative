@@ -2,23 +2,11 @@
 
 # 0. Framework Overview
 
-| ![Planning and perception agents share a cognitive map and refine their observations.](./figs/arch_1.png) |
+| ![Planning and perception agents share a cognitive map and refine their observations.](./figs/main.png) |
 |:---|
 | **Overview of our framework** |
 | Given a 3D scene and a query, the planning and perception agents work together to understand the scene without task-specific training. They share a cognitive map consisting of an object information table and a bird’s-eye view (BEV) annotated with instance IDs. The planning agent filters candidate objects, selects viewpoints and matches them to real frames or renders new views. The perception agent records object attributes in the map and checks the observations against the query. It then provides feedback to refine the candidates and plan another round, or returns the answer. |
 
-## Method and Code
-
-Start with the [collaborative loop](./agents/collaborative_loop.py). `run_agentic_grounding` returns an instance ID for ScanRefer and Nr3D. `run_qa` answers ScanQA questions and predicts robot dialogue or next actions for 3D-LLM. Both use the same viewpoint planner, scene representation and rendering pipeline.
-
-| Component | Role in each round |
-| --- | --- |
-| [Planning Agent](./agents/planning_agent.py) | Uses the current candidates, prior views and feedback to plan close-up and co-visible views. |
-| [Cognitive Map](./cognitive_map/cognitive_map.py) | Keeps a shared instance table for [candidate filtering](./cognitive_map/candidate_filtering.py) and [confidence-based attribute updates](./cognitive_map/attribute_update.py). |
-| [Viewpoint Matching](./rendering/viewpoint_matching.py) | Matches planned poses to real frames. The [observation pipeline](./rendering/observations.py) renders missing views and labels visible objects. |
-| [Perception Agent](./agents/perception_agent.py) | Checks object attributes, spatial relations and observation sufficiency, then returns an answer or feedback. |
-
-The four [inference scripts](./inference/) pair each dataset’s [query parser](./parse_query/) with its inference loop. [Prompt templates](./prompts/), [evaluation scripts](./eval/) and [shared utilities](./utils/) are organized separately.
 
 # 1. Environment Setup
 
