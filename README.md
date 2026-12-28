@@ -1,0 +1,136 @@
+<p align="center">  
+  <h1 align="center">Agentic Collaborative Cognition for Zero-Shot 3D Understanding</h1>
+</p>
+
+
+# 0. Framework Overview
+| ![framework](./figs/arch_1.png) |
+|:-|
+| Overview of our method: framework. 
+| Given a 3D scene and query, our method achieves zero-shot 3D understanding through collaboration of planning and perception agents. We first construct a holistic cognitive map that contains an information table and a BEV annotated with instance identifiers. Planning Agent conducts candidate filtering to retrieve query-relevant objects, plans viewpoints and maps them to obtain comprehensive views. Perception Agent then perceives the scene from these views, and updates this map with documented object attributes. It matches current observations with query, and provides feedback to refine candidates or generates answer.
+
+
+# 1. Environment Setup
+
+We recommend using the [official Docker image](https://hub.docker.com/r/qwenllm/qwenvl) for environment setup
+```
+docker pull qwenllm/qwenvl
+```
+
+# 2. API Access Setup
+
+Obtain an API key from one of the following MLLM providers:
+
+- **OpenAI (GPT-4o):** [OpenAI API](https://platform.openai.com/api-keys)
+- **Qwen (Qwen-VL series):** [Alibaba Cloud Model Studio](https://www.alibabacloud.com/help/en/model-studio/get-api-key)
+
+Modify the corresponding code to configure the API key, base URL, and model name according to your selected provider before running inference.
+
+# 3. Download Datasets
+
+## 3.1. ScanRefer 
+
+Download ScanRefer dataset from [official repo](https://github.com/daveredrum/ScanRefer), and place it in the following directory:
+```
+data/ScanRefer/ScanRefer_filtered_val.json
+```
+
+## 3.2. Nr3D 
+
+Download the Nr3D dataset from the [official repo](https://github.com/referit3d/referit3d), and place it in the following directory:
+
+```
+data/Nr3D/Nr3D.jsonl
+```
+
+## 3.3. ScanQA
+
+Download the ScanQA dataset from the [official repo](https://github.com/ATR-DBI/ScanQA/blob/main/docs/dataset.md), and place it in the following directory:
+
+```
+data/ScanQA/ScanQA_v1.0_val.json
+```
+
+## 3.4. 3D-LLM Held-in Dataset
+
+Download the 3D-LLM held-in dataset from the [official repo](https://github.com/UMass-Embodied-AGI/3D-LLM#data) and place the corresponding data files in the following directory:
+
+```
+data/3D-LLM/
+```
+
+## 3.5. Vil3dref Preprocessed Data
+
+Download the preprocessed Vil3dref data from [vil3dref](https://github.com/cshizhe/vil3dref).
+
+The expected structure should look like this:
+```
+data/vil3dref
+.
+├── annotations
+|   ├── meta_data
+|   │   ├── cat2glove42b.json
+|   │   ├── scannetv2-labels.combined.tsv
+|   │   └── scannetv2_raw_categories.json
+│   └── ...
+├── ...
+└── scan_data
+    ├── ...
+    ├── instance_id_to_name
+    └── pcd_with_global_alignment
+```
+
+# 4. Data Processing
+
+You can download the [preprocessed Object Lookup Table](https://github.com/user-attachments/files/18056532/seeground_object_lookup_table.zip).
+
+
+# 5. Inference
+
+- ScanRefer
+```
+python inference/inference_scanrefer.py
+```
+
+- Nr3D
+```
+python inference/inference_nr3d.py
+```
+
+- ScanQA
+```
+python inference/inference_scanrefer.py
+```
+
+- 3D-LLM
+```
+python inference/inference_nr3d.py
+```
+
+# 6. License
+This work is released under the Apache 2.0 license.
+
+
+# 7. Citation 
+
+If you find this work and code repository helpful, please consider starring it and citing the following paper:
+
+```
+@inproceedings{wang2026agentic,
+  title={Agentic collaborative cognition for zero-shot 3d understanding},
+  author={Wang, Wenxin and Zhang, Bo and Chen, Feng and Wang, Zixuan and Li, Wen and Li, Changsheng and Lei, Yinjie},
+  booktitle={European Conference on Computer Vision},
+  pages={371--390},
+  year={2026},
+  organization={Springer}
+}
+```
+
+# 9. Acknowledgments
+
+We would like to thank the following repositories for their contributions:
+- [SeeGround](https://github.com/iris0329/SeeGround)
+- [ZSVG3D](https://github.com/CurryYuan/ZSVG3D)
+- [ReferIt3D](https://github.com/referit3d/referit3d)
+- [Vil3dref](https://github.com/cshizhe/vil3dref)
+- [OpenIns3D](https://github.com/Pointcept/OpenIns3D)
