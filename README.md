@@ -14,9 +14,8 @@
   - [3.5. Vil3dref Preprocessed Data](#35-vil3dref-preprocessed-data)
 - [4. Data Processing](#4-data-processing)
 - [5. Inference](#5-inference)
-- [6. License](#6-license)
-- [7. Citation](#7-citation)
-- [8. Acknowledgments](#8-acknowledgments)
+- [6. Citation](#6-citation)
+- [7. Acknowledgments](#7-acknowledgments)
 
 
 
@@ -124,11 +123,8 @@ python inference/inference_scanrefer.py
 python inference/inference_nr3d.py
 ```
 
-# 6. License
-This work is released under the Apache 2.0 license.
 
-
-# 7. Citation 
+# 6. Citation 
 
 If you find this work and code repository helpful, please consider starring it and citing the following paper:
 
@@ -143,7 +139,7 @@ If you find this work and code repository helpful, please consider starring it a
 }
 ```
 
-# 8. Acknowledgments
+# 7. Acknowledgments
 
 We would like to thank the following repositories for their contributions:
 - [SeeGround](https://github.com/iris0329/SeeGround)
